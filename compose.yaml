@@ -1,0 +1,15 @@
+services:
+  clash-tracker:
+    build: .
+    container_name: clash-tracker
+    ports:
+      - "8080:8000"
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+    env_file:
+      - .env
+    image: clash-royal-clash-tracker:latest
+    restart: unless-stopped
+    environment:
+      TZ: "Europe/Paris"
