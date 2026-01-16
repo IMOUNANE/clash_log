@@ -89,6 +89,7 @@ Battle data is stored locally in the `./data` directory.
     │   └── storage.py
     ├── data/
     │   └── raw/
+    │       └── *
     │   └── battleslogs_ladder.json
     │   └── battleslogs.json
     ├── compose.yaml
@@ -96,3 +97,4 @@ Battle data is stored locally in the `./data` directory.
     └── .env
 
 ------------------------------------------------------------------------
+You can access the `battlelogs.json` file directly via your browser at:  localhost:8080
