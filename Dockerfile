@@ -6,8 +6,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt fastapi uvicorn
 
-COPY src ./src
-COPY data ./data
 
 EXPOSE 8000
 

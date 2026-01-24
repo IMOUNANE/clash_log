@@ -1,29 +1,50 @@
-
+from flask import Flask, jsonify, request
+import json
 import os
-from http.server import SimpleHTTPRequestHandler
-import logging
-from http.server import SimpleHTTPRequestHandler, HTTPServer
-class SingleFileHandler(SimpleHTTPRequestHandler):
-    """HTTP server that returns a single file."""
-    def do_GET(self):
-        if self.path == '/':
-            self.send_response(200)
-            self.send_header('Access-Control-Allow-Origin', '*') # Allow all domains
-            self.send_header('Access-Control-Allow-Methods', 'GET')
-            self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-            self.send_header('Content-type', 'application/json')
-            self.end_headers()
-            try:
-                # We fetch the merged file
-                with open(os.path.join("data", "battlelogs.json"), 'rb') as f:
-                    self.wfile.write(f.read())
-            except FileNotFoundError:
-                self.wfile.write(b'{"error": "File not found yet"}')
-        else:
-            self.send_error(404, "File not found")
+from flask_cors import CORS
+from flask_restx import  reqparse
+from utils import apply_filters
+
+app = Flask(__name__)
+CORS(app, origins=["http://localhost:3000"])
+DATA_DIR = "data"
 
 
-def start_server():
-    server = HTTPServer(('0.0.0.0', 8000), SingleFileHandler)
-    logging.info("HTTP server started on port 8000")
-    server.serve_forever()
+parser = reqparse.RequestParser()
+parser.add_argument("limit", type=int, help="Nombre maximum d'éléments")
+parser.add_argument("orderby", type=str, help="Champ de tri")
+parser.add_argument("order", type=str, choices=("asc", "desc"), default="asc")
+
+def load_json_file(filename:str):
+    file_path = os.path.join(DATA_DIR, filename)
+    try:
+        with open(file_path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
+    except json.JSONDecodeError:
+        return None
+
+    return data
+@app.route("/")
+def battlelogs():
+    data = load_json_file("battlelogs.json")
+    if data is None:
+        return jsonify({"error": "Data file not found"}), 404
+    if len(request.args)>0:
+        data= apply_filters(data, request.args)
+    return jsonify(data)
+
+
+@app.route("/ladder")
+def ladder():
+    data = load_json_file("battlelogs_ladder.json")
+    if data is None:
+        return jsonify({"error": "Data file not found"}), 404
+
+    limit = request.args.get("limit", default=0, type=int)
+    if isinstance(data, list) and limit > 0:
+        data = data[:limit]
+
+    return jsonify(data)
+

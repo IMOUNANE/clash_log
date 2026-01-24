@@ -2,11 +2,8 @@ import json
 from pathlib import Path
 from datetime import datetime
 
-# Folders / files
-DATA_DIR = Path("data")
-DATA_DIR_RAW = Path("data/raw")
-DATA_DIR.mkdir(exist_ok=True)
-DATA_DIR_RAW.mkdir(exist_ok=True)
+from storage import DATA_DIR, DATA_DIR_RAW
+
 
 AGGREGATED_ALL = DATA_DIR / "battlelogs.json"
 AGGREGATED_LADDER = DATA_DIR / "battlelogs_ladder.json"

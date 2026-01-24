@@ -81,17 +81,17 @@ Battle data is stored locally in the `./data` directory.
 ## 📂 Project Structure
 
     .
+    ├── data/
+    │   └── raw/
+    │       └── *
+    │   └── battleslogs_ladder.json
+    │   └── battleslogs.json
     ├── src/
     │   └── fetch_battlelog.py
     │   └── main.py
     │   └── merge.py
     │   └── serve.py
     │   └── storage.py
-    ├── data/
-    │   └── raw/
-    │       └── *
-    │   └── battleslogs_ladder.json
-    │   └── battleslogs.json
     ├── compose.yaml
     ├── Dockerfile
     └── .env
